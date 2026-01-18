@@ -1,0 +1,31 @@
+body {
+  background-color: #f3f3f3;
+}
+
+#logo {
+  font-size: 1.4rem;
+}
+
+.app-view {
+  min-height: 60vh;
+}
+
+.product-card {
+  cursor: pointer;
+}
+
+.product-image {
+  height: 180px;
+  object-fit: cover;
+}
+
+.product-image-lg {
+  max-height: 400px;
+  object-fit: cover;
+}
+
+.cart-thumb {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+}

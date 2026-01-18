@@ -1,0 +1,75 @@
+@import url("https://fonts.googleapis.com/css2?family=Grey+Qo&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #f5e0ca;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: black;
+}
+
+nav ul li {
+  background-color: #efc8c6;
+  padding: 5px;
+  margin: 18px 60px;
+  border-radius: 4px;
+  list-style-type: none;
+  font-family: serif;
+  font-weight: 900;
+  height: fit-content;
+}
+
+nav {
+  height: 65px;
+  display: flex;
+  background-color: #fd3f3fd0;
+}
+
+ul {
+  display: flex;
+}
+
+.logo img {
+  height: 233px;
+  position: relative;
+  bottom: 64px;
+  left: 441px;
+}
+.songs{
+    margin: 10px;
+    position: relative;
+    left: 634px;
+    top:100px;
+    display: flex;
+    flex-direction: column;
+    height: -moz-fit-content;
+    height: fit-content;
+    width:-moz-fit-content;
+    width: fit-content;
+    background-color: burlywood;
+    border-radius: 10px;
+    padding: 5px;
+}
+.songobj{
+    padding: 10px;
+    background-color: goldenrod;
+    border-radius: 10px;
+    font-size: medium;
+    display: block;
+    margin: 10px;
+}
+p{
+  margin: 10px;
+  position: relative;
+  left: 744px;
+  top:150px;
+
+}
+

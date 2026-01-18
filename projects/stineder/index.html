@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stinder Notes Board -Sampanna Mallik</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Sticky Notes Board -Sampanna Mallik</h1>
+            <button id="addNoteBtn" class="add-btn">
+                <span>+</span> Add Note
+            </button>
+        </header>
+
+        <div class="kanban-board">
+            <div class="column" id="pending" data-column="pending">
+                <h2 class="column-title">Pending</h2>
+                <div class="notes-container" id="pending-notes"></div>
+            </div>
+
+            <div class="column" id="in-progress" data-column="in-progress">
+                <h2 class="column-title">In Progress</h2>
+                <div class="notes-container" id="in-progress-notes"></div>
+            </div>
+
+            <div class="column" id="completed" data-column="completed">
+                <h2 class="column-title">Completed</h2>
+                <div class="notes-container" id="completed-notes"></div>
+            </div>
+        </div>
+
+        <div class="trash-zone">
+            <div class="trash-icon" id="trash">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                </svg>
+                <span>Drop here to delete</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

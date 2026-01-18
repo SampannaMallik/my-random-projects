@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Note Detector</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Pitch helper</p>
+        <h1>Detect notes from mic</h1>
+        <p class="subhead">Works for voice, tabla strokes, piano, or any instrument that projects a clear pitch.</p>
+      </div>
+      <button id="micToggle" class="pill primary">Start listening</button>
+    </header>
+
+    <section class="panel">
+      <div class="readout">
+        <p class="label">Live frequency</p>
+        <p id="freqValue" class="big">-- Hz</p>
+        <p id="noteValue" class="note">--</p>
+        <p id="centsValue" class="cents">--</p>
+      </div>
+      <div class="controls">
+        <div class="control">
+          <label for="gainSlider">Input gain</label>
+          <div class="slider-row">
+            <input id="gainSlider" type="range" min="-10" max="30" step="1" value="12" />
+            <span id="gainValue" class="muted">+12 dB</span>
+          </div>
+        </div>
+        <div class="control">
+          <label>Input level</label>
+          <div class="level-track">
+            <div id="levelFill" class="level-fill"></div>
+          </div>
+        </div>
+      </div>
+      <div class="bars">
+        <div class="bar">
+          <span class="bar-label">Confidence</span>
+          <div class="bar-track">
+            <div id="confBar" class="bar-fill"></div>
+          </div>
+        </div>
+        <div class="bar">
+          <span class="bar-label">Stability</span>
+          <div class="bar-track">
+            <div id="stabilityBar" class="bar-fill alt"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel instrument">
+      <h2>Instrument hints</h2>
+      <ul>
+        <li><strong>Tabla</strong>: use the bayan/ dayan stroke you tune (e.g., Na, Tin). The detected pitch tells you the current scale / tonic.</li>
+        <li><strong>Piano</strong>: play a key and the app will show the nearest key name plus cents offset.</li>
+        <li><strong>Voice / other</strong>: sustain a steady tone for best stability.</li>
+      </ul>
+    </section>
+
+    <section class="panel history">
+      <div class="history-head">
+        <h2>Recent detections</h2>
+        <button id="clearHistory" class="pill">Clear</button>
+      </div>
+      <div id="historyList" class="history-list empty">
+        <p class="muted">No notes yet.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

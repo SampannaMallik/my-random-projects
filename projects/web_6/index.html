@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neon Bookmark Hub</title>
+  <style>
+    body {
+      background: radial-gradient(circle at top left, #001122, #000814);
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 2rem;
+    }
+    h1 {
+      color: #00bfff;
+      text-shadow: 0 0 10px #00bfff;
+    }
+    .bookmarks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.2rem;
+      width: 100%;
+      max-width: 800px;
+      margin-top: 2rem;
+    }
+    .bookmark {
+      background: #001f3f;
+      border: 1px solid #00bfff44;
+      border-radius: 12px;
+      padding: 1rem;
+      text-align: center;
+      box-shadow: 0 0 10px #00bfff33;
+      transition: transform 0.2s ease;
+    }
+    .bookmark:hover {
+      transform: scale(1.05);
+    }
+    .bookmark a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+    .bookmark button {
+      background: transparent;
+      border: none;
+      color: #00bfff;
+      cursor: pointer;
+      font-size: 1.2rem;
+    }
+    #addBtn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #00bfff;
+      color: #000814;
+      border: none;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      font-size: 2rem;
+      cursor: pointer;
+      box-shadow: 0 0 20px #00bfff;
+    }
+    #addModal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.8);
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-content {
+      background: #001f3f;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 0 15px #00bfff;
+      text-align: center;
+    }
+    .modal-content input {
+      margin: 0.5rem;
+      padding: 0.5rem;
+      border-radius: 6px;
+      border: none;
+      width: 200px;
+    }
+    .modal-content button {
+      background: #00bfff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>Bookmark Hub</h1>
+  <h1>Made by Sampanna Mallik</h1>
+  <div class="bookmarks" id="bookmarks"></div>
+  <button id="addBtn">+</button>
+  
+  <div id="addModal">
+    <div class="modal-content">
+      <h2>Add Bookmark</h2>
+      <input type="text" id="siteName" placeholder="Site name" />
+      <input type="url" id="siteUrl" placeholder="https://example.com" />
+      <br />
+      <button id="saveBtn">Save</button>
+    </div>
+  </div>
+
+  <script>
+    const bookmarksContainer = document.getElementById('bookmarks');
+    const addBtn = document.getElementById('addBtn');
+    const addModal = document.getElementById('addModal');
+    const saveBtn = document.getElementById('saveBtn');
+
+    let bookmarks = JSON.parse(localStorage.getItem('bookmarks')) || [
+      { name: 'YouTube', url: 'https://youtube.com' },
+      { name: 'Google', url: 'https://google.com' },
+      { name: 'Wikipedia', url: 'https://wikipedia.org' }
+    ];
+
+    function renderBookmarks() {
+      bookmarksContainer.innerHTML = '';
+      bookmarks.forEach((bookmark, index) => {
+        const div = document.createElement('div');
+        div.classList.add('bookmark');
+        div.innerHTML = `
+          <a href="${bookmark.url}" target="_blank">${bookmark.name}</a>
+          <button onclick="deleteBookmark(${index})">🗑️</button>
+        `;
+        bookmarksContainer.appendChild(div);
+      });
+    }
+
+    function deleteBookmark(index) {
+      bookmarks.splice(index, 1);
+      localStorage.setItem('bookmarks', JSON.stringify(bookmarks));
+      renderBookmarks();
+    }
+
+    addBtn.onclick = () => (addModal.style.display = 'flex');
+    window.onclick = e => { if (e.target === addModal) addModal.style.display = 'none'; };
+
+    saveBtn.onclick = () => {
+      const name = document.getElementById('siteName').value.trim();
+      const url = document.getElementById('siteUrl').value.trim();
+      if (!name || !url) return alert('Please fill both fields');
+      bookmarks.push({ name, url });
+      localStorage.setItem('bookmarks', JSON.stringify(bookmarks));
+      renderBookmarks();
+      addModal.style.display = 'none';
+      document.getElementById('siteName').value = '';
+      document.getElementById('siteUrl').value = '';
+    };
+
+    renderBookmarks();
+  </script>
+</body>
+</html>

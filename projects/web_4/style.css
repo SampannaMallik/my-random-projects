@@ -1,0 +1,175 @@
+/* Basic Reset */
+
+@import url('https://fonts.googleapis.com/css2?family=Delius&display=swap');
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Delius';
+  }
+  
+  body {
+    font-family: 'Poppins', sans-serif;
+    color: #333;
+    background: #f9f9f9;
+    line-height: 1.6;
+    padding: 0;
+  }
+
+  
+  /* Header */
+  header {
+    background: #0d6efd;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .logo {
+    color: #fff;
+  }
+  .logo img{
+    height: 55px;
+    border-radius: 8px;
+  }
+  
+  nav {
+    display: flex;
+    align-items: center;
+  }
+  
+  nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 16px;
+  }
+  
+  .menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 28px;
+    margin-left: 20px;
+  }
+  
+  /* Hero Section */
+  .hero {
+    background: #e3f2fd;
+    padding: 60px 20px;
+    text-align: center;
+    font-family: 'Delius';
+  }
+  
+  .hero p strong{
+    font-size: 30px;
+    font-family: 'Delius';
+  }
+  
+  .brand {
+    font-size: 50px;
+    font-family: 'Delius';
+    font-weight: bold;
+  }
+  
+  /* Other sections */
+  main {
+    padding: 20px;
+  }
+  
+  section {
+    margin-bottom: 40px;
+  }
+  
+  .slogan h2 {
+    text-align: center;
+    font-size: 30px;
+    color: #0d6efd;
+    font-family: 'Delius';
+  }
+  
+  /* Product Cards */
+  .products-preview, .products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    z-index: 1;
+  }
+  
+  .product-card {
+    background: white;
+    border: 1px solid rgb(141, 141, 141);
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    transition: transform 0.3s;
+    
+  }
+  
+  .product-card:hover {
+    transform: scale(1.03);
+  }
+  
+  .product-img {
+    background: #ffffff;
+    height: 150px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: #ffffff;
+  }
+  .product-img img {
+    border-radius: 7px;
+    position: relative;
+    top:5px;
+    
+  }
+  
+  /* Contact Form */
+  form {
+    margin-top: 20px;
+  }
+  
+  form input, form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+  }
+  
+  form button {
+    background: #0d6efd;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background 0.3s;
+  }
+  
+  form button:hover {
+    background: #0b5ed7;
+  }
+  
+  /* Mobile Menu */
+  @media (max-width: 768px) {
+    nav {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  
+    nav a {
+      margin: 10px 0;
+    }
+  
+    .menu-toggle {
+      display: block;
+    }
+  }
+  
